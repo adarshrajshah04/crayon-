@@ -1,8 +1,7 @@
 
-/* Google Font */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-/* Global Reset */
+
 * {
     margin: 0;
     padding: 0;
@@ -14,7 +13,7 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
-/* Header */
+
 .header {
     width: 100%;
     
@@ -24,7 +23,7 @@ body {
     z-index: 1000;
 }
 
-/* Navbar */
+/*______________________________________________________ Navbar */
 .navbar {
     width: 100%;
     padding: 15px 7%;
@@ -33,7 +32,7 @@ body {
     justify-content: space-between;
 }
 
-/* Logo */
+
 .logo {
     font-size: 30px;
     font-weight: 800;
@@ -46,7 +45,7 @@ body {
     color: #e84b36;
 }
 
-/* Navbar Buttons */
+
 .nav-buttons {
     display: flex;
     align-items: center;
@@ -63,7 +62,7 @@ body {
    
 }
 
-/* Login Button */
+
 .login-btn {
     background-color: transparent;
     border: 1px solid #4b2415;
@@ -75,7 +74,7 @@ body {
     color: white;
 }
 
-/* Download Button */
+
 .download-btn {
     background-color: #e84b36;
     border: 1px solid #e84b36;
@@ -86,7 +85,7 @@ body {
     background-color: #c93625;
 }
 
-/* Offer Bar */
+
 .offer-bar {
     min-height: 45px;
     padding: 10px 7%;
@@ -110,7 +109,7 @@ body {
     font-weight: 800;
 }
 
-/* Claim Button */
+
 .claim-btn {
     background: none;
     border: none;
@@ -123,7 +122,7 @@ body {
     margin-left: 3px;
 }
 
-/* Close Button */
+
 .close-offer {
     position: absolute;
     right: 7%;
@@ -158,7 +157,7 @@ body {
     margin: auto;
 }
 
-/* Hero Slider */
+
 
 .hero-slider {
     width: 100%;
@@ -181,7 +180,7 @@ body {
     min-width: 0;
 }
 
-/* Hero Content */
+
 
 .hero-content {
     padding: 50px;
@@ -240,7 +239,6 @@ body {
     background-color: #4b2415;
 }
 
-/* Hero Image */
 
 .hero-image {
     width: 100%;
@@ -256,7 +254,6 @@ body {
     display: block;
 }
 
-/* Slider Dots */
 
 .slider-dots {
     display: flex;
@@ -281,7 +278,7 @@ body {
     background-color: #e84b36;
 }
 
-/* Hero Bottom */
+
 
 .hero-bottom {
     text-align: center;
@@ -305,7 +302,7 @@ body {
     margin-top: 7px;
 }
 
-/* See Plans Button */
+
 
 .see-plans-btn {
     display: inline-flex;
@@ -333,7 +330,7 @@ body {
 
 
 
-/* Customer Review */
+
 
 .customer-review {
     width: 100%;
@@ -407,7 +404,7 @@ body {
     margin: auto;
 }
 
-/* Section Heading */
+
 
 .plans-heading {
     text-align: center;
@@ -438,7 +435,7 @@ body {
     margin-top: 10px;
 }
 
-/* Main Layout */
+
 
 .plans-content {
     display: flex;
@@ -446,7 +443,7 @@ body {
     align-items: center;
 }
 
-/* Left Side */
+
 
 .plans-left {
     background-color: #f4a044;
@@ -460,7 +457,7 @@ body {
     overflow: hidden;
 }
 
-/* Meal Cards */
+
 
 .meal-cards {
     display: flex;
@@ -515,7 +512,7 @@ body {
     line-height: 1.5;
 }
 
-/* Plans Caption */
+
 
 .plans-caption {
     text-align: center;
@@ -530,7 +527,7 @@ body {
     margin-right: 5px;
 }
 
-/* Right Side */
+
 
 .plans-right {
     display: flex;
@@ -552,7 +549,7 @@ body {
     box-shadow: 0 5px 20px rgba(75, 36, 21, 0.07);
 }
 
-/* Accordion Header */
+
 
 .accordion-header {
     width: 100%;
@@ -591,7 +588,7 @@ body {
     transform: rotate(180deg);
 }
 
-/* Accordion Body */
+
 
 .accordion-body {
     padding: 0 22px 22px 64px;
@@ -620,7 +617,7 @@ body {
     font-size: 15px;
 }
 
-/* Accordion Footer */
+
 
 .accordion-footer {
     margin-top: 22px;
@@ -642,7 +639,6 @@ body {
 
 
 
-/* Start Now Button */
 
 .start-now-btn {
     padding: 12px 20px;
@@ -675,7 +671,6 @@ body {
     margin: auto;
 }
 
-/* Heading */
 
 .form-heading {
     text-align: center;
@@ -696,7 +691,7 @@ body {
 
 
 
-/* Main Layout */
+
 
 .form-layout {
     display: flex;
@@ -704,7 +699,7 @@ body {
     align-items: start;
 }
 
-/* Form Card */
+
 
 .meal-form-card {
     flex: 1.5 1 0;
@@ -716,7 +711,7 @@ body {
     box-shadow: 0 5px 25px rgba(75, 36, 21, 0.05);
 }
 
-/* Selected Plan */
+
 
 .selected-plan {
     background-color: #fff4e9;
@@ -732,7 +727,7 @@ body {
     margin-left: 5px;
 }
 
-/* Form Group */
+
 
 .form-group {
     margin-bottom: 28px;
@@ -759,7 +754,7 @@ body {
 
 
 
-/* Group Heading */
+
 
 .group-heading {
     display: flex;
@@ -768,7 +763,7 @@ body {
     margin-bottom: 15px;
 }
 
-/* Selection Options */
+
 
 .selection-options {
     display: flex;
@@ -803,15 +798,16 @@ body {
     transition: 0.3s ease;
 }
 
+.option-chip input:checked + span {
+    background-color: #e84b36;
+    color: #ffffff;
+    border-color: #e84b36;
+}
+
 .option-chip span:hover {
     border-color: #e84b36;
 }
 
-
-
-
-
-/* Allergy Input */
 
 .allergy-input {
     display: none;
@@ -829,7 +825,7 @@ body {
     font-size: 13px;
 }
 
-/* Error Message */
+
 
 .error-message {
     display: block;
@@ -838,7 +834,7 @@ body {
     margin-top: 7px;
 }
 
-/* Form Buttons */
+
 
 .form-buttons {
     display: flex;
@@ -877,7 +873,7 @@ body {
     background-color: #4b2415;
 }
 
-/* right side payment */
+
 
 .payment-card {
     flex: 0.8 1 0;
@@ -892,7 +888,7 @@ body {
 
 }
 
-/* Payment Header */
+
 
 .payment-header {
     display: flex;
@@ -1207,7 +1203,6 @@ body {
     gap: 40px;
 }
 
-/* Left  */
 
 .app-download-content {
     width: 50%;

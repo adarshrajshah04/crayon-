@@ -75,8 +75,6 @@ document.addEventListener("keydown", event => {
     }
 });
 
-
-// Start autoplay
 showSlide(0);
 startSlider();
 
@@ -141,24 +139,8 @@ setupSelectAll("protein", "allProteins");
 
 
 
-// const allergyToggle = document.querySelector("#allergyToggle");
-// const allergyInput = document.querySelector(".allergy-input");
-// const allergies = document.querySelector("#allergies");
-
-// allergyToggle.addEventListener("change", function () {
-//     if (allergyToggle.checked) {
-//         allergyInput.style.display = "block";
-//     } else {
-//         allergyInput.style.display = "none";
-//         allergies.value = "";
-//     }
-// });
 
 
-
-
-
-// Meal prices per day
 const mealPrices = {
     breakfast: 18,
     brunch: 22,
@@ -168,7 +150,7 @@ const mealPrices = {
     dinner: 28
 };
 
-// Protein surcharge per day
+
 const proteinPrices = {
     beef: 5,
     fish: 4,
@@ -177,7 +159,7 @@ const proteinPrices = {
     plant: 0
 };
 
-// Format amount in AED
+
 function formatAED(amount) {
     return "AED " + amount.toLocaleString("en-AE", {
         minimumFractionDigits: 2,
@@ -187,7 +169,7 @@ function formatAED(amount) {
 
 function calculatePrice() {
 
-    // Get selected meals
+  
     const selectedMeals = document.querySelectorAll(
         'input[name="meals"]:checked'
     );
@@ -199,7 +181,6 @@ function calculatePrice() {
         mealTotal += mealPrices[mealName] || 0;
     });
 
-    // Get selected proteins
     const selectedProteins = document.querySelectorAll(
         'input[name="protein"]:checked'
     );
@@ -215,31 +196,30 @@ function calculatePrice() {
         );
     });
 
-    // Count selected days
+ 
     const selectedDays = document.querySelectorAll(
         'input[name="days"]:checked'
     ).length;
 
-    // Calculate weekly plan
+  
     const weeklyPlan = (mealTotal + proteinSurcharge) * selectedDays;
 
-    // Delivery fee
+
     const deliveryFee = selectedDays > 0 ? 29 : 0;
 
-    // Apply discount only after claiming coupon
+  
     const couponApplied =
         localStorage.getItem("couponApplied") === "true";
 
     const discount = couponApplied && selectedDays > 0 ? 10 : 0;
 
-    // VAT = 10% of (Weekly Plan + Delivery - Discount)
+   
     const taxableAmount = weeklyPlan + deliveryFee - discount;
     const vat = taxableAmount * 0.10;
 
-    // Final total
     const total = taxableAmount + vat;
 
-    // Update payment summary
+  
     document.querySelector("#weeklyPrice").textContent =
         formatAED(weeklyPlan);
 
@@ -256,45 +236,21 @@ function calculatePrice() {
         formatAED(total);
 }
 
-// Listen for selection changes
+
 document.querySelectorAll(
     'input[name="meals"], input[name="days"], input[name="protein"]'
 ).forEach(input => {
     input.addEventListener("change", calculatePrice);
 });
 
-// Initial calculation
+
 calculatePrice();
 
 
-const claimBtn = document.querySelector(".claim-btn");
-
-claimBtn.addEventListener("click", async function () {
-
-    localStorage.setItem("couponApplied", "true");
-
-    try {
-        await navigator.clipboard.writeText("WELCOME10");
-        alert("WELCOME10 copied and applied!");
-    } catch (error) {
-        alert("WELCOME10 applied! Please copy the code manually.");
-    }
-
-    calculatePrice();
-});
 
 
 
-
-
-
-
-
-
-
-
-
-
+// login modal
 const loginModal = document.querySelector("#loginModal");
 const loginButton = document.querySelector(".login-btn");
 const loginClose = document.querySelector("#loginClose");
@@ -304,51 +260,42 @@ const loginEmail = document.querySelector("#loginEmail");
 const loginPassword = document.querySelector("#loginPassword");
 const togglePassword = document.querySelector("#togglePassword");
 
-// Open modal
+
 loginButton.addEventListener("click", function () {
     loginModal.hidden = false;
-    loginModal.setAttribute("aria-hidden", "false");
-    loginButton.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-    loginEmail.focus();
 });
 
-// Close modal
+
 function closeLoginModal() {
     loginModal.hidden = true;
-    loginModal.setAttribute("aria-hidden", "true");
-    loginButton.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-    loginButton.focus();
 }
 
 loginClose.addEventListener("click", closeLoginModal);
 
-// Outside click
+
 loginModal.addEventListener("click", function (event) {
     if (event.target === loginModal) {
         closeLoginModal();
     }
 });
 
-// Escape key
+
 document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !loginModal.hidden) {
         closeLoginModal();
     }
 });
 
-// Show / Hide password
+
 togglePassword.addEventListener("click", function () {
     const isPassword = loginPassword.type === "password";
 
     loginPassword.type = isPassword ? "text" : "password";
     togglePassword.textContent = isPassword ? "Hide" : "Show";
-    togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
-    togglePassword.setAttribute("aria-pressed", isPassword ? "true" : "false");
+    
 });
 
-// Form validation
+
 loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -356,14 +303,8 @@ loginForm.addEventListener("submit", function (event) {
     const password = loginPassword.value;
 
     const emailError = loginEmail.parentElement.querySelector(".login-error");
-    const passwordError = loginPassword
-        .closest(".login-field")
-        .querySelector(".login-error");
+    const passwordError = document.querySelector("#loginPasswordError");
 
-    emailError.textContent = "";
-    passwordError.textContent = "";
-    loginEmail.removeAttribute("aria-invalid");
-    loginPassword.removeAttribute("aria-invalid");
 
     let valid = true;
 
@@ -372,14 +313,13 @@ loginForm.addEventListener("submit", function (event) {
 
     if (!emailPattern.test(email)) {
         emailError.textContent = "Enter a valid email address.";
-        loginEmail.setAttribute("aria-invalid", "true");
         valid = false;
     }
 
     if (!passwordPattern.test(password)) {
         passwordError.textContent =
             "Minimum 8 characters, including 1 letter and 1 number.";
-        loginPassword.setAttribute("aria-invalid", "true");
+       
         valid = false;
     }
 
@@ -389,11 +329,4 @@ loginForm.addEventListener("submit", function (event) {
 
     alert("Login form validated successfully!");
 
-    // loginForm.reset();
-    // loginPassword.type = "password";
-    // // togglePassword.textContent = "Show";
-    // togglePassword.setAttribute("aria-label", "Show password");
-    // togglePassword.setAttribute("aria-pressed", "false");
-
-    closeLoginModal();
 });
